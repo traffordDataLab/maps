@@ -399,13 +399,13 @@
                 
                 
                 // Check if we have either of the Trafford boundary layers shown.  We need to check separately due to also having to manage the dual polyline and polygon layers for each.
-                if (labMap.overlayLayers['1. Trafford localities'] !== undefined && labMap.map.hasLayer(labMap.overlayLayers['1. Trafford localities'])) {
+                if (labMap.overlayLayers['1. Trafford neighbourhoods'] !== undefined && labMap.map.hasLayer(labMap.overlayLayers['1. Trafford neighbourhoods'])) {
                     legendBoundaries = true;
                     
-                    // If we do have the localities overlay geography on, ensure that we also have the interactive polygon layer added to the map as well
-                    if (!(labMap.map.hasLayer(labMap.objGeographies['Localities']))) labMap.map.addLayer(labMap.objGeographies['Localities']);
+                    // If we do have the neighbourhoods overlay geography on, ensure that we also have the interactive polygon layer added to the map as well
+                    if (!(labMap.map.hasLayer(labMap.objGeographies['Neighbourhoods']))) labMap.map.addLayer(labMap.objGeographies['Neighbourhoods']);
                 }
-                else if (labMap.objGeographies['Localities'] !== undefined && labMap.map.hasLayer(labMap.objGeographies['Localities'])) labMap.map.removeLayer(labMap.objGeographies['Localities']); // otherwise, ensure we don't have the polygon layer added to the map
+                else if (labMap.objGeographies['Neighbourhoods'] !== undefined && labMap.map.hasLayer(labMap.objGeographies['Neighbourhoods'])) labMap.map.removeLayer(labMap.objGeographies['Neighbourhoods']); // otherwise, ensure we don't have the polygon layer added to the map
                 
                 if (labMap.overlayLayers['2. Trafford wards'] !== undefined && labMap.map.hasLayer(labMap.overlayLayers['2. Trafford wards'])) {
                     legendBoundaries = true;
@@ -425,7 +425,7 @@
                 
                 // Now build up the content of the legend based on the boolean values
                 if (legendBoundaries) {
-                    strLegend += "<div><span class='legendKey legendKeyLine' style='border-bottom: 2px solid #fc6721;'></span> Trafford ward/locality boundaries</div>";
+                    strLegend += "<div><span class='legendKey legendKeyLine' style='border-bottom: 3px solid #fc6721;'></span> Trafford ward/neighbourhood boundaries</div>";
                 }
                 
                 if (legendWatercourses) {
@@ -496,7 +496,7 @@
             labMap.overlayLayers = {};  // this object holds copies of a selection of the geographies and datasets to appear in the layer control
             
             // Default content for the legend, added once the overall flood risk dataset has loaded
-            labMap.defaultLegendContent = "<div><span class='legendKey legendKeyLine' style='border-bottom: 2px solid #fc6721;'></span> Trafford ward/locality boundaries</div><div><span class='legendKey legendKeyLine' style='border-bottom: 3px solid #40a4df;'></span> Watercourses within 10km of Trafford</div><div class='legendSeparator'></div><div><span class='legendTitle'>Flood risk likelihood</span></div><div><span class='legendKey' style='height:20px; background-color: #3D4489;'></span> <strong>High:</strong> yearly risk greater than 1 in 30 (3.3%)</div><div class='noFloat'><span class='legendKey' style='height:20px; background-color: #6699CD;'></span> <strong>Medium:</strong> yearly risk between 1 in 30 (3.3%) and 1 in 100 (1%)</div><div class='noFloat'><span class='legendKey' style='height:20px; background-color: #A2CFFF;'></span> <strong>Low:</strong> yearly risk between 1 in 100 (1%) and 1 in 1000 (0.1%)</div><div class='noFloat'><span class='legendKey' style='height:20px; background-color: #C4E1FF;'></span> <strong>Very low:</strong> yearly risk less than 1 in 1000 (0.1%)</div>";
+            labMap.defaultLegendContent = "<div><span class='legendKey legendKeyLine' style='border-bottom: 2px solid #fc6721;'></span> Trafford ward/neighbourhood boundaries</div><div><span class='legendKey legendKeyLine' style='border-bottom: 3px solid #40a4df;'></span> Watercourses within 10km of Trafford</div><div class='legendSeparator'></div><div><span class='legendTitle'>Flood risk likelihood</span></div><div><span class='legendKey' style='height:20px; background-color: #3D4489;'></span> <strong>High:</strong> yearly risk greater than 1 in 30 (3.3%)</div><div class='noFloat'><span class='legendKey' style='height:20px; background-color: #6699CD;'></span> <strong>Medium:</strong> yearly risk between 1 in 30 (3.3%) and 1 in 100 (1%)</div><div class='noFloat'><span class='legendKey' style='height:20px; background-color: #A2CFFF;'></span> <strong>Low:</strong> yearly risk between 1 in 100 (1%) and 1 in 1000 (0.1%)</div><div class='noFloat'><span class='legendKey' style='height:20px; background-color: #C4E1FF;'></span> <strong>Very low:</strong> yearly risk less than 1 in 1000 (0.1%)</div>";
             
             // Add the isochrones plugin
             labMap.reachabilityControl = labSetupReachabilityPlugin({
@@ -554,8 +554,8 @@
             
             
             // ######### SPATIAL GEOGRAPHY LAYERS/LABELS #########
-            // Add Trafford localities (which came into effect from 2023-05-04)
-            labAjax('https://www.trafforddatalab.io/spatial_data/council_defined/2023/trafford_localities_full_resolution.geojson', function (data) {
+            // Add Trafford neighbourhoods - formerly known as localities (which came into effect from 2023-05-04)
+            labAjax('https://www.trafforddatalab.io/spatial_data/council_defined/2026/trafford_neighbourhoods_full_resolution.geojson', function (data) {
                 // This is the standard polygon version. This will appear underneath the data layers and be interactive but invisible, only added to the map when the overlay (polyline) version is on.
                 var stylePoly = {
                     'opacity': 0,
@@ -563,10 +563,10 @@
                     'weight': '3'
                 }
                 
-                labMap.objGeographies['Localities'] = L.geoJSON(data, { style: stylePoly, onEachFeature: featureEvents });
+                labMap.objGeographies['Neighbourhoods'] = L.geoJSON(data, { style: stylePoly, onEachFeature: featureEvents });
             });
             
-            labAjax('https://www.trafforddatalab.io/spatial_data/council_defined/2023/trafford_localities_full_resolution_overlay.geojson', function (data) {
+            labAjax('https://www.trafforddatalab.io/spatial_data/council_defined/2026/trafford_neighbourhoods_full_resolution_overlay.geojson', function (data) {
                 // This is the overlay polyline version. This will appear above the data layers and isn't interactive, instead you will interact with whatever is below it on the map.
                 var stylePoly = {
                     'color': '#fc6721',
@@ -574,9 +574,9 @@
                     'weight': '3'
                 }
                 
-                labMap.objGeographies['Localities_overlay'] = L.geoJSON(data, { attribution: labMap.attributionOS, style: stylePoly, pane: 'pane_geography_overlay' });
+                labMap.objGeographies['Neighbourhoods_overlay'] = L.geoJSON(data, { attribution: labMap.attributionOS, style: stylePoly, pane: 'pane_geography_overlay' });
 
-                labMap.overlayLayers['1. Trafford localities'] = labMap.objGeographies['Localities_overlay'];
+                labMap.overlayLayers['1. Trafford neighbourhoods'] = labMap.objGeographies['Neighbourhoods_overlay'];
                 labMap.updateLayerControl();
             });
             

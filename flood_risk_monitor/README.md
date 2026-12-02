@@ -7,7 +7,7 @@ The datasets used in the app are stored within our [open_data repo](https://gith
 - [**Water level monitoring**](https://github.com/traffordDataLab/open_data/tree/master/water_level_monitoring)
 - [**Watercourses**](https://github.com/traffordDataLab/open_data/tree/master/watercourses)
 
-Within each folder is the metadata includinging links to the data source and publisher, the R script for obtaining the data and the dataset files.
+Within each folder is the metadata including links to the data source and publisher, the R script for obtaining the data and the dataset files.
 
 The map application itself uses the following technologies:
 
